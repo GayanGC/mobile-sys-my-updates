@@ -3,6 +3,7 @@ import './globals.css';
 import NotificationBar from '@/components/NotificationBar';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
   title: 'Mobixa — Next-Gen Technology & Accessories Store',
@@ -32,12 +33,14 @@ export default function RootLayout({
         />
       </head>
       <body className="w-full min-h-screen flex flex-col overflow-x-hidden antialiased bg-white text-slate-900">
-        <NotificationBar />
-        <Navbar />
-        <main className="flex-1 w-full">
-          {children}
-        </main>
-        <Footer />
+        <AuthProvider>
+          <NotificationBar />
+          <Navbar />
+          <main className="flex-1 w-full">
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

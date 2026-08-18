@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import AdminGuard from '@/components/AdminGuard';
 import PosPage from '@/components/pos/PosPage';
 
 export const metadata: Metadata = {
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PosPage />;
+  return (
+    <AdminGuard>
+      <PosPage />
+    </AdminGuard>
+  );
 }

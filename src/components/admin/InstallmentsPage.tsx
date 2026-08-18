@@ -130,12 +130,24 @@ const mockInstallments: InstallmentRecord[] = [
   },
 ];
 
+interface PaymentReceipt {
+  receiptNo: string;
+  date: string;
+  agreementNo: string;
+  customerName: string;
+  item: string;
+  installmentNo: number;
+  totalMonths: number;
+  amountPaid: number;
+  newRemainingBalance: number;
+}
+
 export default function InstallmentsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'ACTIVE' | 'OVERDUE' | 'COMPLETED'>('ALL');
   const [selectedRecord, setSelectedRecord] = useState<InstallmentRecord | null>(null);
   const [collectPaymentRecord, setCollectPaymentRecord] = useState<InstallmentRecord | null>(null);
-  const [paymentSuccess, setPaymentSuccess] = useState<any | null>(null);
+  const [paymentSuccess, setPaymentSuccess] = useState<PaymentReceipt | null>(null);
 
   // Dynamic search matching Name, Phone, NIC, or Agreement No.
   const filteredRecords = mockInstallments.filter((record) => {
